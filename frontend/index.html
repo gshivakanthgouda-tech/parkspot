@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ParkSpot | Smart Parking Management</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Material+Symbols+Outlined&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="navbar">
+    <div class="container nav-inner">
+      <div class="brand">
+        <span class="brand-mark">P</span>
+        <strong>ParkSpot</strong>
+        <span class="badge-live">LIVE OPS</span>
+      </div>
+      <button id="simulateBtn" class="btn-secondary" type="button">
+        <span class="material-symbols-outlined">bolt</span>
+        Simulate Concurrent Traffic
+      </button>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    <section class="hero-banner">
+      <div class="hero-text">
+        <h1>Smart Parking Lot Management</h1>
+        <p>Multi-threaded Entry/Exit Gate Control &amp; Polymorphic Fee Engine</p>
+      </div>
+      <div class="stats-grid">
+        <article class="stat-card"><span class="stat-label">Total Capacity</span><strong id="statCapacity" class="stat-value">12</strong></article>
+        <article class="stat-card"><span class="stat-label">Available Slots</span><strong id="statAvailable" class="stat-value text-green">12</strong></article>
+        <article class="stat-card"><span class="stat-label">Occupied</span><strong id="statOccupied" class="stat-value text-red">0</strong></article>
+        <article class="stat-card"><span class="stat-label">Total Revenue</span><strong id="statRevenue" class="stat-value text-teal">₹0.00</strong></article>
+      </div>
+    </section>
+
+    <div id="toast" class="toast hidden" role="alert"></div>
+
+    <section class="gate-grid">
+      <article class="card">
+        <div class="card-header"><span class="material-symbols-outlined icon-teal">login</span><h2>Vehicle Entry Gate</h2></div>
+        <form id="entryForm" class="form-stack">
+          <div class="input-group">
+            <label for="entryPlate">License Plate Number</label>
+            <div class="input-wrapper">
+              <span class="material-symbols-outlined input-icon">directions_car</span>
+              <input id="entryPlate" class="input" type="text" placeholder="e.g. KA01AB1234" required>
+            </div>
+          </div>
+          <div class="input-group">
+            <label for="vehicleType">Vehicle Type</label>
+            <div class="input-wrapper">
+              <span class="material-symbols-outlined input-icon">category</span>
+              <select id="vehicleType" class="input">
+                <option value="BIKE">BIKE - Base ₹20 + ₹10/hr</option>
+                <option value="CAR" selected>CAR - Base ₹50 + ₹25/hr</option>
+                <option value="TRUCK">TRUCK - Base ₹100 + ₹50/hr + ₹30 surcharge</option>
+              </select>
+            </div>
+          </div>
+          <button type="submit" class="btn-primary">Park Vehicle</button>
+        </form>
+      </article>
+
+      <article class="card">
+        <div class="card-header"><span class="material-symbols-outlined icon-purple">logout</span><h2>Vehicle Exit &amp; Billing Gate</h2></div>
+        <form id="exitForm" class="form-stack">
+          <div class="input-group">
+            <label for="exitPlate">License Plate to Checkout</label>
+            <div class="input-wrapper">
+              <span class="material-symbols-outlined input-icon">receipt_long</span>
+              <input id="exitPlate" class="input" type="text" placeholder="Enter plate or click occupied slot" required>
+            </div>
+          </div>
+          <button type="submit" class="btn-primary">Checkout &amp; Calculate Fee</button>
+        </form>
+        <div id="receiptBox" class="receipt-box hidden">
+          <h3>Latest Checkout Receipt</h3>
+          <p id="receiptDetails"></p>
+        </div>
+      </article>
+    </section>
+
+    <section class="dashboard-split">
+      <article class="card">
+        <div class="card-header"><span class="material-symbols-outlined icon-teal">local_parking</span><h2>Live Parking Slots</h2></div>
+        <div id="slotsGrid" class="slots-grid"></div>
+      </article>
+      <article class="card">
+        <div class="card-header"><span class="material-symbols-outlined icon-purple">terminal</span><h2>Java Entry/Exit Thread Logs</h2></div>
+        <ul id="logsList" class="logs-list"></ul>
+      </article>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
